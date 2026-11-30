@@ -12,20 +12,21 @@
 | US-04 | Fini | 2 | |
 | US-05 | Fini | 5 | |
 | US-06 | Fini | 2 | |
+
 ### Start / Stop / Continue
 
 Chacun écrit **seul 1 idée par colonne**, puis mise en commun.
 
 | Start (commencer à faire) | Stop (arrêter de faire) | Continue (continuer à faire) |
 |---|---|---|
-| il faut régler certains problèmes et erreurs lors de l'application des règles| il faut arrêter de regarder en arrière (???) | il faut continuer de travailler sur l'affichage, certaines choses ne sont pas claires pour un utilisateur |
+| il faut commencer à régler certains problèmes et erreurs lors de l'application des règles| il faut arrêter de regarder en arrière (???) | il faut continuer de travailler sur l'affichage, certaines choses ne sont pas claires pour un utilisateur |
 
 ### Actions pour le sprint suivant (2 maximum)
 
 | # | Action concrète et vérifiable | Comment saura-t-on qu'elle a été faite ? |
 |---|---|---|
 | 1 | Réalisation compléte d'une partie de planning poker | On aura pu faire l'estimation de fonctionnalités sans erreur |
-| 2 | Gestion des | |
+| 2 | | |
 
 ---
 

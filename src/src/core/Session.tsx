@@ -1,5 +1,31 @@
 import { useState } from "react";
 
+/**
+ * @component Session
+ * @brief Composant permettant de configurer les joueurs d'une session.
+ *
+ * @description
+ * Ce composant permet à l'utilisateur de :
+ * - Choisir le nombre de joueurs.
+ * - Générer dynamiquement les champs de saisie correspondants.
+ * - Renseigner le pseudo de chaque joueur.
+ * - Valider la liste des joueurs pour démarrer la session.
+ *
+ * @param onValidate Fonction callback appelée lors de la validation.
+ * Elle transmet un tableau contenant les pseudos des joueurs.
+ *
+ * @remarks
+ * Le nombre de joueurs est initialisé à 0.
+ * Les pseudos sont stockés dans un tableau de chaînes de caractères.
+ * Le nombre de joueurs ne peut pas être négatif.
+ *
+ * @returns Un composant React contenant le formulaire de configuration
+ * des joueurs.
+ *
+ * @example
+ * <Session onValidate={(players) => console.log(players)} />
+ */
+
 function Session({ onValidate }: { onValidate: (players: string[]) => void }) {
   const [number, setNumber] = useState(0);
   const [players, setPlayers] = useState<string[]>([]);

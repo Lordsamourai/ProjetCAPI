@@ -4,6 +4,22 @@ import { contientQuestion, supprimerCafe } from "../rulesFunctions";
 
 const CARTES = ["0", "1/2", "1", "2", "3", "5", "8", "13", "20", "40", "100", "?", "café"];
 
+
+/**
+* @component Vote
+* @description Bah ici c'est la partie Vote
+*
+* @remarks
+* Le composant récupère la première fonctionnalité du fichier backlog.json
+* et transmet son identifiant et son titre au composant LoaderUI.
+*
+* @returns {JSX.Element} Le composant LoaderUI configuré avec les données
+* de la première fonctionnalité.
+*
+* @example
+* <Vote />
+*/
+
 function Vote({
   players,
   rule,
