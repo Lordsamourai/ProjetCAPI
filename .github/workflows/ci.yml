@@ -2,10 +2,10 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - virgile-save
   pull_request:
     branches:
-      - main
+      - virgile-save
 jobs:
   tests:
     runs-on: ubuntu-latest
