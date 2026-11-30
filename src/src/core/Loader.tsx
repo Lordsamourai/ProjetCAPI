@@ -15,6 +15,7 @@ import LoaderUI from '../ui/LoaderUI';
  *
  * @example
  * <Loader />
+ * <Loader />
  */
 
 function Loader() {
