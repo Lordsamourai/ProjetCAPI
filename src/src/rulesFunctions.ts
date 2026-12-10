@@ -7,6 +7,17 @@ export function contientQuestion(votes: string[]): number {
     return 0;
 }
 
+/**
+ * @brief Le rôle de cette fonction est de filtrer les votes.
+ *
+ * Le filtre permet de retirer les valeurs "cafe" et "café" du tableau de votes.
+ *
+ * @param votes Le paramètre obligatoire est un tableau de string.
+ *
+ * @return La valeur de retour est un tableau de string.
+ *
+ * @note Décision de la table : carte café avec regle stricte. Validé. Voir ligne 5
+ */
 export function supprimerCafe(votes: string[]): string[] {
 
     return votes.filter(
@@ -14,6 +25,20 @@ export function supprimerCafe(votes: string[]): string[] {
     );
 }
 
+/**
+ * @brief Le rôle de cette fonction est de vérifier que tous les votes sont identiques.
+ *
+ * La vérification consiste à comparer chaque vote au premier vote du tableau.
+ *
+ * @param votes Le paramètre obligatoire est un tableau de string.
+ *
+ * @return La valeur de retour est un number.
+ * La valeur -1 est retournée si les votes ne sont pas identiques, sinon la valeur du vote est retournée.
+ *
+ * @note Décision de la table : non-unanimité avec mediane. Revote. Voir ligne 3.
+ * 
+ * Décision de la table : unanimité avec mediane. Validé. Voir ligne 4.
+ */
 export function unanime(votes: string[]): number {
 
     const premierVote = votes[0];
@@ -35,6 +60,27 @@ export function strict(votes: string[]): number {
 
 }
 
+/**
+ * @brief Le rôle de cette fonction est de calculer la médiane des votes.
+ *
+ * La vérification consiste à réaliser plusieurs étapes et qui sont :
+ * 
+ * Trie les votes par ordre croissant.
+ * 
+ * Si le nombre de votes est impair, retourne la valeur centrale.
+ * S'il est pair, calcule la moyenne des deux valeurs centrales
+ * puis sélectionne la carte autorisée la plus proche.
+ *
+ * En cas d'égalité de distance, la plus petite carte est retenue.
+ *
+ * @param votes Le paramètre obligatoire est un tableau de string.
+ *
+ * @return La valeur de retour est un number qui représente la médiane des votes.
+ *
+ * @note Décision de la table : médiane avec nombre de joueurs pair. Revote. Voir la ligne 7.
+ * 
+ * Décision de la table : médiane avec nombre de joueurs impair. Validé. Voir la ligne 8.
+ */
 export function median(votes: string[]): number {
 
     const nombres = votes
