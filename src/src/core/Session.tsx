@@ -1,14 +1,19 @@
+
 import { useState } from "react";
 
-function Session({ onValidate }: { onValidate: (players: string[]) => void }) {
-  const [number, setNumber] = useState(0);
+function Session({ onValidate }: { onValidate: (players: string[], rule: string) => void }) {
   const [players, setPlayers] = useState<string[]>([]);
+  const [rule, setRule] = useState<string>("strict");
+  const [validated, setValidated] = useState(false);
+
+  const onRuleChange = (rule: string) => {
+    setRule(rule);
+  };
 
   const handleClick = () => {
     const input = document.getElementById("playerNumber") as HTMLInputElement;
     const value = Math.max(0, parseInt(input.value) || 0);
 
-    setNumber(value);
     setPlayers(Array(value).fill(""));
   };
 
@@ -18,34 +23,73 @@ function Session({ onValidate }: { onValidate: (players: string[]) => void }) {
     setPlayers(newPlayers);
   };
 
+  const handleValidate = () => {
+    onValidate(players, rule);
+    setValidated(true);
+  };
+
   return (
-    <>
-      <input type="number" id="playerNumber"/>
-      <br/>
+    <div style={{
+      justifyContent: "center",
+      alignItems: "center",
+      display: "flex",
+      flexDirection: "column",
+      gap: "8px"
+    }}>
 
-      <button onClick={handleClick}>
-        Accept
-      </button>
+      {!validated && (
+        <>
+          {players.length === 0 && (
+            <>
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                <label htmlFor="playerNumber">
+                  Number of players :
+                </label>
 
-      {players.map((player, number) => (
-        <div key={number}>
-          <label>Joueur {number + 1}</label>
-          <br/>
+                <input type="number" id="playerNumber" />
 
-          <input
-            type="text"
-            placeholder="Mettre ton pseudo"
-            value={player}
-            onChange={(e) => handleChange(number, e.target.value)}
-          />
-        </div>
-      ))}
+                <label>
+                  Validation rule :
+                </label>
 
-      <button onClick={() => onValidate(players)}>
-          Valider les joueurs
-        </button>
-    </>
-  )
+                <select value={rule} onChange={(e) => onRuleChange(e.target.value)}>
+                  <option value="strict">Strict</option>
+                  <option value="median">Median</option>
+                </select>
+              </div>
+
+              <div style={{ marginTop: "10px" }}>
+                <button onClick={handleClick}>
+                  Confirm
+                </button>
+              </div>
+            </>
+          )}
+
+          {players.map((player, index) => (
+            <div key={index}>
+              <label>Player {index + 1}</label>
+              <br />
+
+              <input
+                type="text"
+                placeholder="Enter a username"
+                value={player}
+                onChange={(e) => handleChange(index, e.target.value)}
+              />
+            </div>
+          ))}
+
+          {players.length > 0 && (
+            <button onClick={handleValidate}>
+              Confirm players
+            </button>
+          )}
+        </>
+      )}
+
+    </div>
+  );
 }
 
-export default Session
+export default Session;

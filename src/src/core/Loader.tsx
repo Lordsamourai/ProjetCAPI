@@ -1,12 +1,17 @@
-import backlog from '../../../exemples/backlog.json';
-import LoaderUI from '../ui/LoaderUI';
+import LoaderUI from "../ui/LoaderUI";
 
-function Loader() {
-    const fonctionnalites = backlog.fonctionnalites;
+type LoaderProps = {
+  id: string;
+  titre: string;
+};
 
-    return (
-        <LoaderUI id={fonctionnalites[0].id} titre={fonctionnalites[0].titre} />
-    );
+function Loader({ id, titre }: LoaderProps) {
+  return (
+    <LoaderUI
+      id={id}
+      titre={titre}
+    />
+  );
 }
 
 export default Loader;
