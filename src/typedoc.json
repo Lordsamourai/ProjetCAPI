@@ -1,0 +1,6 @@
+{
+  "entryPoints": ["src/documentation.tsx"],
+  "out": "site",
+  "excludePrivate": true,
+  "excludeProtected": true
+}

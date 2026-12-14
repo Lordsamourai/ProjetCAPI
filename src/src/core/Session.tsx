@@ -4,6 +4,8 @@ function Session({ onValidate }: { onValidate: (players: string[]) => void }) {
   const [number, setNumber] = useState(0);
   const [players, setPlayers] = useState<string[]>([]);
 
+  console.log(number);
+
   const handleClick = () => {
     const input = document.getElementById("playerNumber") as HTMLInputElement;
     const value = Math.max(0, parseInt(input.value) || 0);
