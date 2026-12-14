@@ -6,6 +6,8 @@ export function GetRuleResult(votes: string[], rule: string, turn: number): { st
     return {statut: -1}
   }
 
+  console.log("Votes reçus : ", rule);
+
   votes = supprimerCafe(votes);
 
   if(contientQuestion(votes)=== -1){
@@ -13,13 +15,16 @@ export function GetRuleResult(votes: string[], rule: string, turn: number): { st
   }
 
   if(turn ===1){
+    console.log("Unanime");
     return {statut: unanime(votes)};
   }
  
   if (rule === "median"){
+    console.log("Median");
     return{statut: median(votes)};
   }
   if(rule === "strict"){
+    console.log("Strict");
     return{statut: strict(votes)};
   }
 
