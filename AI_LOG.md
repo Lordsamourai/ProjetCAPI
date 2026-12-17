@@ -52,7 +52,7 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <no
 
 ### 2026-12-17 : Vérifications et affichages
 
-- **Demande (résumé fidèle)** : Ajouter une verification de différence de pseudo, et afficher le bouton de sauvegarde et un message de pause au cas où tout le monde vote la carte café
+- **Demande (résumé fidèle)** : Ajouter une verification de différence de pseudo, et creer un bouton de reprise de partie en plus d'un message de pause au cas où tout le monde vote la carte café
 - **Ce que nous avons vérifié** : Essais manuels 
 - **Ce que nous avons changé ou rejeté, et pourquoi** :  Rien de modifié car les modifications correspondent aux demandes
 
