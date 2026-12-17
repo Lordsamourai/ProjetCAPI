@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { GetRuleResult } from "../rules";
 import { contientQuestion, supprimerCafe } from "../rulesFunctions";
 import VoteUI from "../ui/VoteUI";
@@ -9,10 +9,12 @@ function Vote({
   players,
   rule,
   onValidated,
+  onCoffeePause,
 }: {
   players: string[];
   rule: RuleType;
   onValidated: (difficulte: number) => void;
+  onCoffeePause?: (paused: boolean) => void;
 }) {
   const [current, setCurrent] = useState(0);
   const [votes, setVotes] = useState<string[]>([]);
@@ -39,6 +41,10 @@ function Vote({
   };
 
   const tousCafe = supprimerCafe(votes).length === 0;
+
+  useEffect(() => {
+    onCoffeePause?.(revealed && tousCafe && votes.length === players.length);
+  }, [onCoffeePause, players.length, revealed, tousCafe, votes.length]);
 
   const result =
     revealed && !tousCafe

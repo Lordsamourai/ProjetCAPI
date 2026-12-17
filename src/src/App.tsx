@@ -15,6 +15,8 @@ function App() {
   const [index, setIndex] = useState(0);
   const [estimations, setEstimations] = useState<number[]>([]);
   const [showTransition, setShowTransition] = useState(false);
+  const [coffeePause, setCoffeePause] = useState(false);
+  const [voteReset, setVoteReset] = useState(0);
 
   const fonctionnalites = backlog.fonctionnalites;
 
@@ -73,6 +75,11 @@ function App() {
     URL.revokeObjectURL(url);
   };
 
+  const reprendreVote = () => {
+    setCoffeePause(false);
+    setVoteReset((current) => current + 1);
+  };
+
   return (
     <div style={{
       padding: "20px",
@@ -85,7 +92,17 @@ function App() {
 
       {players.length > 0 && (
         <>
-          {(() => {
+          {coffeePause ? (
+            <>
+              <h2>Mise en pause de la partie</h2>
+              <button onClick={sauvegarderEstimation}>
+                Save Backlog
+              </button>
+              <button onClick={reprendreVote}>
+                Reprendre
+              </button>
+            </>
+          ) : (() => {
             if (termine && showTransition == false) {
               return (
                 <>
@@ -157,10 +174,11 @@ function App() {
                   )}
 
                   <Vote
-                    key={players.join(",") + rule + index}
+                    key={players.join(",") + rule + index + voteReset}
                     players={players}
                     rule={rule}
                     onValidated={validerFonctionnalite}
+                    onCoffeePause={setCoffeePause}
                   />
                 </>
               );
