@@ -1,16 +1,19 @@
-
 import { useState } from "react";
+import { RuleType } from "../components/RuleType.tsx";
 
-function Session({ onValidate }: { onValidate: (players: string[], rule: string) => void }) {
+function Session({ onValidate }: { onValidate: (players: string[], rule: RuleType) => void }) {
   const [players, setPlayers] = useState<string[]>([]);
-  const [rule, setRule] = useState<string>("strict");
+  const [rule, setRule] = useState<RuleType>("strict");
   const [validated, setValidated] = useState(false);
 
-  const onRuleChange = (rule: string) => {
+  const onRuleChange = (rule: RuleType) => {
     setRule(rule);
   };
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
   const handleClick = () => {
     const input = document.getElementById("playerNumber") as HTMLInputElement;
     const value = Math.max(0, parseInt(input.value) || 0);
@@ -53,7 +56,7 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: string)
                   Validation rule :
                 </label>
 
-                <select value={rule} onChange={(e) => onRuleChange(e.target.value)}>
+                <select value={rule} onChange={(e) => onRuleChange(e.target.value as RuleType)}>
                   <option value="strict">Strict</option>
                   <option value="median">Median</option>
                 </select>

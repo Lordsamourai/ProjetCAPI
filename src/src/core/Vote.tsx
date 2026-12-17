@@ -3,6 +3,7 @@ import { useState } from "react";
 import { GetRuleResult } from "../rules";
 import { contientQuestion, supprimerCafe } from "../rulesFunctions";
 import VoteUI from "../ui/VoteUI";
+import { RuleType } from "../components/RuleType";
 
 function Vote({
   players,
@@ -10,7 +11,7 @@ function Vote({
   onValidated,
 }: {
   players: string[];
-  rule: string;
+  rule: RuleType;
   onValidated: (difficulte: number) => void;
 }) {
   const [current, setCurrent] = useState(0);

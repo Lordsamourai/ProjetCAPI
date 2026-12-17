@@ -1,5 +1,5 @@
 :root {
-  --bg: #ffffff;
+  --bg: #674a8b;
   --text: #222222;
   --text-secondary: #666666;
   --border: #dddddd;
@@ -57,7 +57,6 @@ button {
   padding: 10px 16px;
   border: 1px solid var(--border);
   border-radius: 4px;
-  margin-top: 50px 0;
 
   background: var(--bg);
   color: var(--text);

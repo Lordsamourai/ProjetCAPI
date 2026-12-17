@@ -1,5 +1,7 @@
 import {median, strict, unanime, contientQuestion, supprimerCafe} from "./rulesFunctions";
-export function GetRuleResult(votes: string[], rule: string, turn: number): { statut: number } 
+import { RuleType } from "./components/RuleType";
+
+export function GetRuleResult(votes: string[], rule: RuleType, turn: number): { statut: number } 
 {
   if(votes.length === 0){
     console.log("Aucun vote n'a été reçu");
@@ -14,7 +16,7 @@ export function GetRuleResult(votes: string[], rule: string, turn: number): { st
     return {statut:-1}
   }
 
-  if(turn ===1){
+  if(turn === 1){
     console.log("Unanime");
     return {statut: unanime(votes)};
   }
