@@ -10,7 +10,6 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: string)
     setRule(rule);
   };
 
-  console.log(number);
 
   const handleClick = () => {
     const input = document.getElementById("playerNumber") as HTMLInputElement;
