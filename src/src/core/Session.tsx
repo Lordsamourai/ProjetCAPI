@@ -5,15 +5,12 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
   const [players, setPlayers] = useState<string[]>([]);
   const [rule, setRule] = useState<RuleType>("strict");
   const [validated, setValidated] = useState(false);
+  const [error, setError] = useState("");
 
   const onRuleChange = (rule: RuleType) => {
     setRule(rule);
   };
 
-<<<<<<< Updated upstream
-
-=======
->>>>>>> Stashed changes
   const handleClick = () => {
     const input = document.getElementById("playerNumber") as HTMLInputElement;
     const value = Math.max(0, parseInt(input.value) || 0);
@@ -25,10 +22,19 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
     const newPlayers = [...players];
     newPlayers[index] = value;
     setPlayers(newPlayers);
+    setError("");
   };
 
   const handleValidate = () => {
-    onValidate(players, rule);
+    const normalizedPlayers = players.map((player) => player.trim());
+    const uniquePlayers = new Set(normalizedPlayers.map((player) => player.toLocaleLowerCase()));
+
+    if (uniquePlayers.size !== normalizedPlayers.length) {
+      setError("pseudo different svp");
+      return;
+    }
+
+    onValidate(normalizedPlayers, rule);
     setValidated(true);
   };
 
@@ -85,9 +91,12 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
           ))}
 
           {players.length > 0 && (
-            <button onClick={handleValidate}>
-              Confirm players
-            </button>
+            <>
+              {error && <p role="alert">{error}</p>}
+              <button onClick={handleValidate}>
+                Confirm players
+              </button>
+            </>
           )}
         </>
       )}
