@@ -50,6 +50,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <no
     *  nous avons changé l'architecture du fichier géneré pour le separer en 2 : rules.ts et rulesFunctions pour la propreté 
 
 
+### 2026-12-17 : Vérifications et affichages
+
+- **Demande (résumé fidèle)** : Ajouter une verification de différence de pseudo, et creer un bouton de reprise de partie en plus d'un message de pause au cas où tout le monde vote la carte café
+- **Ce que nous avons vérifié** : Essais manuels 
+- **Ce que nous avons changé ou rejeté, et pourquoi** :  Rien de modifié car les modifications correspondent aux demandes
+
+
 ### AAAA-MM-JJ : ...
 
 ## Bilan (à compléter en séance 4, 3 lignes)
