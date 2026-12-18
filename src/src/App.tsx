@@ -212,7 +212,6 @@ function App() {
               <div className="action-row">
                 <button onClick={reprendreVote}>Reprendre</button>
               </div>
-              {sauvegarderBacklog}
               {retourAccueil}
             </section>
           ) : (() => {
@@ -264,7 +263,6 @@ function App() {
                   onValidated={validerFonctionnalite}
                   onCoffeePause={setCoffeePause}
                 />
-                {sauvegarderBacklog}
                 {retourAccueil}
               </>
             );
