@@ -164,6 +164,13 @@ function App() {
     setVoteReset((current) => current + 1);
   };
 
+  const retourAccueil = (
+    <div className="return-home">
+      <p>Si vous cliquez sur ce bouton, votre avancement ne sera pas sauvegardé.</p>
+      <button onClick={() => window.location.reload()}>Return Home</button>
+    </div>
+  );
+
   return (
     <main className="app-shell">
       {!backlogLoaded && players.length === 0 && (
@@ -195,6 +202,7 @@ function App() {
                 <button onClick={sauvegarderEstimation}>Save Backlog</button>
                 <button onClick={reprendreVote}>Reprendre</button>
               </div>
+              {retourAccueil}
             </section>
           ) : (() => {
             if (termine && showTransition == false) {
@@ -205,8 +213,8 @@ function App() {
                   <h2>!!! Don't forget to save your backlog !!!</h2>
                   <div className="action-row">
                     <button onClick={sauvegarderEstimation}>Save Backlog</button>
-                    <button onClick={() => window.location.reload()}>Return Home</button>
                   </div>
+                  {retourAccueil}
                 </section>
               );
             }
@@ -234,11 +242,13 @@ function App() {
                     </select>
                     <button onClick={prochaineFonctionnalite}>Next feature</button>
                   </div>
+                  {retourAccueil}
                 </section>
               );
             }
             return (
               <>
+                {retourAccueil}
                 {courante && <Loader id={courante.id} titre={courante.titre} />}
                 <Vote
                   key={players.join(",") + rule + index + voteReset}
