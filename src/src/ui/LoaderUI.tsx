@@ -1,10 +1,8 @@
 function LoaderUI( {id, titre}: {id: string, titre: string} ) {
     return (
-        <>
-            <p>
-                {id} : {titre}
-            </p>
-        </>
+        <section className="feature-loader" aria-label="Fonctionnalité actuelle">
+            <p>{id} : {titre}</p>
+        </section>
     );
 }
 

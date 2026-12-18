@@ -34,23 +34,23 @@ function VoteUI({
 }: VoteUIProps) {
   if (current < players.length) {
     return (
-      <>
+      <section className="vote-panel">
         <h2>Round {turn} : It's {players[current]}'s turn</h2>
         <p>Rule applied : {regleAppliquee}</p>
 
-        <div style={{ display: "flex", flexDirection: "row", gap: "8px" }}>
+        <div className="cards" aria-label="Cartes de vote">
           {CARTES.map((c) => (
             <button key={c} onClick={() => onVote(c)}>
               {c}
             </button>
           ))}
         </div>
-      </>
+      </section>
     );
   }
 
   return (
-    <>
+    <section className="vote-panel">
       <h2>Round {turn} : All players have voted</h2>
       <p>Rule applied : {regleAppliquee}</p>
 
@@ -91,7 +91,7 @@ function VoteUI({
           )}
         </>
       )}
-    </>
+    </section>
   );
 }
 

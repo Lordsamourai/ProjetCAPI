@@ -38,20 +38,18 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
     setValidated(true);
   };
 
-  return (
-    <div style={{
-      justifyContent: "center",
-      alignItems: "center",
-      display: "flex",
-      flexDirection: "column",
-      gap: "8px"
-    }}>
+  if (validated) {
+    return null;
+  }
 
-      {!validated && (
-        <>
+  return (
+    <div className="session-panel">
+      <h2>Nouvelle partie</h2>
+
+      <>
           {players.length === 0 && (
             <>
-              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+              <div className="session-form">
                 <label htmlFor="playerNumber">
                   Number of players :
                 </label>
@@ -68,7 +66,7 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
                 </select>
               </div>
 
-              <div style={{ marginTop: "10px" }}>
+              <div className="session-actions">
                 <button onClick={handleClick}>
                   Confirm
                 </button>
@@ -77,9 +75,8 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
           )}
 
           {players.map((player, index) => (
-            <div key={index}>
+            <div className="player-field" key={index}>
               <label>Player {index + 1}</label>
-              <br />
 
               <input
                 type="text"
@@ -91,15 +88,14 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
           ))}
 
           {players.length > 0 && (
-            <>
+            <div className="session-actions">
               {error && <p role="alert">{error}</p>}
               <button onClick={handleValidate}>
                 Confirm players
               </button>
-            </>
+            </div>
           )}
-        </>
-      )}
+      </>
 
     </div>
   );
