@@ -35,8 +35,8 @@ function VoteUI({
   if (current < players.length) {
     return (
       <section className="vote-panel">
-        <h2>Round {turn} : It's {players[current]}'s turn</h2>
-        <p>Rule applied : {regleAppliquee}</p>
+        <h2>Tour {turn} : au tour de {players[current]}</h2>
+        <p>Règle appliquée : {regleAppliquee}</p>
 
         <div className="cards" aria-label="Cartes de vote">
           {CARTES.map((c) => (
@@ -51,12 +51,12 @@ function VoteUI({
 
   return (
     <section className="vote-panel">
-      <h2>Round {turn} : All players have voted</h2>
-      <p>Rule applied : {regleAppliquee}</p>
+      <h2>Tour {turn} : tous les joueurs ont voté</h2>
+      <p>Règle appliquée : {regleAppliquee}</p>
 
       {!revealed && (
         <button onClick={onReveal}>
-          Reveal votes
+          Révéler les votes
         </button>
       )}
 
@@ -69,23 +69,23 @@ function VoteUI({
           </ul>
 
           {tousCafe && (
-            <p>Coffee break : everyone played the coffee card.</p>
+            <p>Pause café : tous les joueurs ont joué la carte café.</p>
           )}
 
           {result && result.statut >= 0 && (
             <>
-              <p>Feature validated : difficulty {result.statut}</p>
+              <p>Tâche validée : difficulté {result.statut}</p>
               <button onClick={() => onValidated(result.statut)}>
-                Next feature
+                Tâche suivante
               </button>
             </>
           )}
 
           {result && result.statut === -1 && (
             <>
-              <p>The round must be replayed. {raison}</p>
+              <p>Le tour doit être rejoué. {raison}</p>
               <button onClick={onRedo}>
-                Revote
+                Revoter
               </button>
             </>
           )}

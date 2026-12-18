@@ -170,14 +170,14 @@ function App() {
   const retourAccueil = (
     <div className="return-home">
       <p>Si vous cliquez sur ce bouton, votre avancement ne sera pas sauvegardé.</p>
-      <button onClick={() => window.location.reload()}>Return Home</button>
+      <button onClick={() => window.location.reload()}>Retourner au menu</button>
     </div>
   );
 
   const sauvegarderBacklog = (
     <div className="save-backlog">
       <p>Si vous sauvegardez le backlog, vous reviendrez à la page principale.</p>
-      <button onClick={sauvegarderEstimation}>Save Backlog</button>
+      <button onClick={sauvegarderEstimation}>Sauvegarder le backlog</button>
     </div>
   );
 
@@ -208,6 +208,7 @@ function App() {
           {coffeePause ? (
             <section className="panel">
               <h2>Mise en pause de la partie</h2>
+              <p>Tous les votes sont des cartes café.</p>
               <div className="action-row">
                 <button onClick={reprendreVote}>Reprendre</button>
               </div>
@@ -218,9 +219,9 @@ function App() {
             if (termine && showTransition == false) {
               return (
                 <section className="panel">
-                  <h2>Estimation completed</h2>
+                  <h2>Estimation terminée</h2>
                   <Backlog fonctionnalites={fonctionnalites} estimations={estimations} />
-                  <h2>!!! Don't forget to save your backlog !!!</h2>
+                  <h2>N’oubliez pas de sauvegarder votre backlog.</h2>
                   {sauvegarderBacklog}
                   {retourAccueil}
                 </section>
@@ -229,13 +230,12 @@ function App() {
             if (showTransition) {
               return (
                 <section className="panel">
-                  <h2>Feature estimated</h2>
+                  <h2>Tâche estimée</h2>
                   <p>{fonctionnalites[index]?.titre}</p>
 
                   {index + 1 < fonctionnalites.length && (
                     <>
-                      <h2>Next feature</h2>
-                      <p>{fonctionnalites[index + 1].titre}</p>
+                      <h2>Prochaine tâche : {fonctionnalites[index + 1].titre}</h2>
                     </>
                   )}
 
@@ -245,9 +245,9 @@ function App() {
                       onChange={(event) => setRule(event.target.value as RuleType)}
                     >
                       <option value="strict">Strict</option>
-                      <option value="median">Median</option>
+                      <option value="median">Médiane</option>
                     </select>
-                    <button onClick={prochaineFonctionnalite}>Next feature</button>
+                    <button onClick={prochaineFonctionnalite}>Tâche suivante</button>
                   </div>
                   {sauvegarderBacklog}
                   {retourAccueil}
@@ -256,8 +256,6 @@ function App() {
             }
             return (
               <>
-                {sauvegarderBacklog}
-                {retourAccueil}
                 {courante && <Loader id={courante.id} titre={courante.titre} />}
                 <Vote
                   key={players.join(",") + rule + index + voteReset}
@@ -266,6 +264,8 @@ function App() {
                   onValidated={validerFonctionnalite}
                   onCoffeePause={setCoffeePause}
                 />
+                {sauvegarderBacklog}
+                {retourAccueil}
               </>
             );
           })()}
