@@ -75,7 +75,10 @@ function App() {
     lien.href = url;
     lien.download = `estimation-${Date.now()}.json`;
     lien.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      window.location.reload();
+    }, 250);
   };
 
   const chargerBacklog = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -171,6 +174,13 @@ function App() {
     </div>
   );
 
+  const sauvegarderBacklog = (
+    <div className="save-backlog">
+      <p>Si vous sauvegardez le backlog, vous reviendrez à la page principale.</p>
+      <button onClick={sauvegarderEstimation}>Save Backlog</button>
+    </div>
+  );
+
   return (
     <main className="app-shell">
       {!backlogLoaded && players.length === 0 && (
@@ -199,9 +209,9 @@ function App() {
             <section className="panel">
               <h2>Mise en pause de la partie</h2>
               <div className="action-row">
-                <button onClick={sauvegarderEstimation}>Save Backlog</button>
                 <button onClick={reprendreVote}>Reprendre</button>
               </div>
+              {sauvegarderBacklog}
               {retourAccueil}
             </section>
           ) : (() => {
@@ -211,9 +221,7 @@ function App() {
                   <h2>Estimation completed</h2>
                   <Backlog fonctionnalites={fonctionnalites} estimations={estimations} />
                   <h2>!!! Don't forget to save your backlog !!!</h2>
-                  <div className="action-row">
-                    <button onClick={sauvegarderEstimation}>Save Backlog</button>
-                  </div>
+                  {sauvegarderBacklog}
                   {retourAccueil}
                 </section>
               );
@@ -232,7 +240,6 @@ function App() {
                   )}
 
                   <div className="action-row">
-                    <button onClick={sauvegarderEstimation}>Save Backlog</button>
                     <select
                       value={rule}
                       onChange={(event) => setRule(event.target.value as RuleType)}
@@ -242,12 +249,14 @@ function App() {
                     </select>
                     <button onClick={prochaineFonctionnalite}>Next feature</button>
                   </div>
+                  {sauvegarderBacklog}
                   {retourAccueil}
                 </section>
               );
             }
             return (
               <>
+                {sauvegarderBacklog}
                 {retourAccueil}
                 {courante && <Loader id={courante.id} titre={courante.titre} />}
                 <Vote
