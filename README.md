@@ -1,6 +1,10 @@
 # ProjetCAPI
 
-## Installation
+Le projet CAPI est une petite application permettant d'organiser des parties de Planning Poker en local. Ce petit projet a été réalisé par deux développeurs informatiques. Il utilise les technologies Vite, React et TypeScript.
+
+![CI](https://github.com/Lordsamourai/ProjetCAPI/actions/workflows/ci.yml/badge.svg)
+
+## Installation et lancement
 
 Cloner le projet :
 
@@ -20,18 +24,55 @@ Installer les dépendances :
 npm install
 ```
 
-## Lancer l'application
-
 Depuis le dossier `src` : 
 
 ```bash
 npm run dev
 ```
 
-## Lancer les tests
-
 Depuis le dossier `src` :
 
 ```bash
 npm run test
 ```
+
+## Format des fichiers JSON
+
+Structure du backlog :
+
+[Voir l'exemple du backlog](./exemples/backlog.json)
+
+Structure de l'export final :
+
+[Voir l'exemple de l'export final](./exemples/export_final.json)
+
+Structure de la sauvegarde du café :
+
+[Voir l'exemple de la sauvegarde du café](./exemples/coffee_save.json)
+
+Règles disponibles :
+
+- stricte
+
+- médianne
+
+La première règle est choisie en même temps que le nombre de joueurs. Il est ensuite possible de la modifier avant chaque nouvelle fonctionnalité.
+
+## Documentation générée
+
+CI se trouve dans le dossier `.github/workflows` du projet
+
+```bash
+ci.yml
+```
+
+Documentation se trouve sur github via 
+```bash
+GitHub -> Actions -> run à choisir -> Artifacts -> documentation
+```
+
+## Choix et limites
+
+Les choix : Le premier choix réalisé a été celui des technologies, qui ont été Vite, React et TypeScript. Le deuxième choix a été celui des composants du projet, qui sont séparés en une partie Core pour la logique et une partie UI pour tout ce qui est visuel. Les backlogs sont enregistrés et nommés manuellement par l’utilisateur.
+
+Les limites : L'application permet uniquement de faire une partie de Planning Poker en local et sur le même ordinateur. Également, il n'est pas possible de sauvegarder automatiquement, toute sauvegarde doit être faite manuellement. Comme autres limites, il y a la présence de seulement deux règles de validation, qui sont stricte et médiane, ce qui ne laisse pas beaucoup de choix pour valider une fonctionnalité.

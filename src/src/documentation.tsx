@@ -1,11 +1,9 @@
-//fnm env --use-on-cd --shell powershell | Out-String | Invoke-Expression
+
 export {
     supprimerCafe,
     unanime,
     median
 } from './rulesFunctions'
-// export { default as Session } from './core/Session'
-// export { default as Vote } from './core/Vote'
 
 //EXEMPLE DOXYGEN
 

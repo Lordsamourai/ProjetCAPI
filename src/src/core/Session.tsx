@@ -39,14 +39,7 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
   };
 
   return (
-    <div style={{
-      justifyContent: "center",
-      alignItems: "center",
-      display: "flex",
-      flexDirection: "column",
-      gap: "8px"
-    }}>
-
+    <div style={{justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column", gap: "8px"}}>
       {!validated && (
         <>
           {players.length === 0 && (
