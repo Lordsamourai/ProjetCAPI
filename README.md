@@ -30,6 +30,8 @@ Depuis le dossier `src` :
 npm run dev
 ```
 
+Important : Le fichier backlog.json [(voir)](./exemples/backlog.json) permet de réaliser une première partie de Planning Poker. Il est recommandé de l'utiliser afin de découvrir la structure de base.
+
 Depuis le dossier `src` :
 
 ```bash

@@ -2,7 +2,7 @@
 - **Date** : 14/12/2026
 - **Statut** : acceptée
 - **Auteurs** : Jenna et Virgile
-- **Liens** : <US, CA, lignes de la table de décision, issues, PR>
+- **Liens** : [(US) Voir R0](../rendus/R0.md), [(CA) Voir R1](../rendus/R1.md), [(Table décision) : Voir R2](../rendus/R2.md),    [(Issues) : Voir github](https://github.com/Lordsamourai/ProjetCAPI/issues), [(PR) : Voir github](https://github.com/Lordsamourai/ProjetCAPI/pulls)
 
 ## Contexte
 Le problème à trancher est celui de choisir et définir les règles de validation lors d’une partie de planning poker. Les contraintes étaient d’appliquer de vraies règles qui pourraient exister. Les règles devaient également respecter en même temps les exigences non fonctionnelles.

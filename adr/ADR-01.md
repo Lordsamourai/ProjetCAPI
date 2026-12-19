@@ -2,7 +2,7 @@
 - **Date** : 14/12/2026
 - **Statut** : acceptée
 - **Auteurs** : Jenna et Virgile
-- **Liens** : <US, CA, lignes de la table de décision, issues, PR>
+- **Liens** : [(US) Voir R0](../rendus/R0.md), [(CA) Voir R1](../rendus/R1.md), [(Table décision) : Voir R2](../rendus/R2.md),    [(Issues) : Voir github](https://github.com/Lordsamourai/ProjetCAPI/issues), [(PR) : Voir github](https://github.com/Lordsamourai/ProjetCAPI/pulls)
 
 ## Contexte
 Le problème à trancher est celui du choix d'un langage et d'une organisation de code qui correspondent aux attentes de l’application de Planning Poker. Les contraintes les plus notables étaient le temps alloué pour réaliser les diverses tâches.

@@ -3,22 +3,22 @@ import { useRef, useState } from "react";
 import Session from "./core/Session";
 import Vote from "./core/Vote";
 import Loader from "./core/Loader";
-import Backlog from "./core/Backlog";
-
-import backlog from "../../exemples/backlog.json";
+import Backlog, { LoadBacklog, SaveBacklog, type Fonctionnalite } from "./core/Backlog";
 import { RuleType } from "./components/RuleType";
 
 function App() {
   const [players, setPlayers] = useState<string[]>([]);
   const [rule, setRule] = useState<RuleType>("strict");
+  const [estimationRules, setEstimationRules] = useState<RuleType[]>([]);
   const [index, setIndex] = useState(0);
   const [estimations, setEstimations] = useState<number[]>([]);
   const [showTransition, setShowTransition] = useState(false);
   const [coffeePause, setCoffeePause] = useState(false);
   const [voteReset, setVoteReset] = useState(0);
-  const [fonctionnalites, setFonctionnalites] = useState(backlog.fonctionnalites);
+  const [fonctionnalites, setFonctionnalites] = useState<Fonctionnalite[]>([]);
   const [loadError, setLoadError] = useState("");
   const [backlogLoaded, setBacklogLoaded] = useState(false);
+  const [configurationRequired, setConfigurationRequired] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const termine = index >= fonctionnalites.length;
@@ -26,6 +26,7 @@ function App() {
 
   const validerFonctionnalite = (difficulte: number) => {
     setEstimations((prev) => [...prev, difficulte]);
+    setEstimationRules((prev) => [...prev, rule]);
     setShowTransition(true);
   };
 
@@ -46,119 +47,43 @@ function App() {
   };
 
   const sauvegarderEstimation = () => {
-    const resultat = {
-      session: {
-        date: new Date().toISOString(),
-        participants: players,
-      },
-      backlog: {
-        fonctionnalites,
-      },
-      resumeIndex: showTransition ? Math.min(index + 1, fonctionnalites.length) : index,
+    SaveBacklog(
+      fonctionnalites,
       estimations,
-      rule,
-      fonctionnalites: fonctionnalites
-        .slice(0, estimations.length)
-        .map((fonctionnalite, featureIndex) => ({
-          id: fonctionnalite.id,
-          titre: fonctionnalite.titre,
-          estimation: estimations[featureIndex],
-          regleAppliquee: rule,
-        })),
-    };
-
-    const blob = new Blob([JSON.stringify(resultat, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const lien = document.createElement("a");
-    lien.href = url;
-    lien.download = `estimation-${Date.now()}.json`;
-    lien.click();
-    window.setTimeout(() => {
-      URL.revokeObjectURL(url);
-      window.location.reload();
-    }, 250);
+      estimationRules,
+      players
+    );
   };
 
-  const chargerBacklog = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const chargerFichier = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = event.target.files?.[0];
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(String(reader.result));
-        const savedFeatures = data.backlog?.fonctionnalites;
-        const sourceFeatures = data.fonctionnalites;
-        const hasSavedFormat =
-          Array.isArray(savedFeatures) ||
-          (Array.isArray(sourceFeatures) &&
-            sourceFeatures.some((feature: { estimation?: unknown }) => feature.estimation !== undefined));
+    try {
+      const data = await LoadBacklog(file);
 
-        let loadedFeatures: typeof fonctionnalites;
+      setFonctionnalites(data.fonctionnalites);
+      setEstimations(data.estimations);
+      setEstimationRules((data.estimationRules ?? []));
+      setIndex(data.index);
+      setPlayers(data.players);
+      setRule(data.rule);
+      setConfigurationRequired(data.players.length > 0);
 
-        if (Array.isArray(savedFeatures)) {
-          loadedFeatures = savedFeatures;
-        } else if (hasSavedFormat) {
-          const defaultMatches = backlog.fonctionnalites.some((feature) =>
-            sourceFeatures.some((saved: { id?: string }) => saved.id === feature.id)
-          );
-          loadedFeatures = defaultMatches ? backlog.fonctionnalites : sourceFeatures;
-        } else if (Array.isArray(sourceFeatures)) {
-          loadedFeatures = sourceFeatures;
-        } else {
-          throw new Error("Format de backlog invalide.");
-        }
+      setShowTransition(false);
+      setCoffeePause(false);
+      setLoadError("");
+      setBacklogLoaded(true);
+    } catch (error) {
+      setLoadError(
+        error instanceof Error
+          ? error.message
+          : "Impossible de charger ce fichier."
+      );
+    }
 
-        setFonctionnalites(loadedFeatures);
-
-        if (hasSavedFormat) {
-          const savedEstimates = Array.isArray(data.estimations)
-            ? data.estimations
-            : sourceFeatures.map((feature: { estimation: number }) => feature.estimation);
-          setEstimations(savedEstimates);
-
-          const resumeIndex = Number.isInteger(data.resumeIndex)
-            ? data.resumeIndex
-            : loadedFeatures.findIndex((feature: { id: string }) =>
-                !sourceFeatures.some((saved: { id?: string }) => saved.id === feature.id)
-              );
-          setIndex(
-            resumeIndex >= 0
-              ? Math.min(resumeIndex, loadedFeatures.length)
-              : loadedFeatures.length
-          );
-
-          const savedPlayers = data.session?.participants;
-          if (Array.isArray(savedPlayers) && savedPlayers.length > 0) {
-            setPlayers(savedPlayers);
-          } else {
-            setPlayers([]);
-          }
-          if (data.rule === "strict" || data.rule === "median") {
-            setRule(data.rule);
-          } else {
-            const savedRule = sourceFeatures.find(
-              (feature: { regleAppliquee?: RuleType }) => feature.regleAppliquee
-            )?.regleAppliquee;
-            if (savedRule === "strict" || savedRule === "median") setRule(savedRule);
-          }
-        } else {
-          setEstimations([]);
-          setIndex(0);
-          setPlayers([]);
-        }
-
-        setShowTransition(false);
-        setCoffeePause(false);
-        setLoadError("");
-        setBacklogLoaded(true);
-      } catch (error) {
-        setLoadError(error instanceof Error ? error.message : "Impossible de charger ce fichier.");
-      }
-    };
-    reader.readAsText(file);
     event.target.value = "";
   };
 
@@ -176,7 +101,7 @@ function App() {
 
   const sauvegarderBacklog = (
     <div className="save-backlog">
-      <p>Si vous sauvegardez le backlog, vous reviendrez à la page principale.</p>
+      <p>Sauvegarder le backlog pour ne pas perdre vos estimations.</p>
       <button onClick={sauvegarderEstimation}>Sauvegarder le backlog</button>
     </div>
   );
@@ -184,26 +109,62 @@ function App() {
   return (
     <main className="app-shell">
       {!backlogLoaded && players.length === 0 && (
-        <section className="panel">
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,application/json"
-            onChange={chargerBacklog}
-            style={{ display: "none" }}
-          />
-          <div className="action-row">
-            <button type="button" onClick={() => fileInputRef.current?.click()}>
-              Charger un backlog
-            </button>
+          <div style={{justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column", gap: "8px"}}>
+            <div className="session-form">
+              <label htmlFor="playerNumber">
+                Obligatoire ! (backlog.json ou autre fichier dans le dossier exemples)
+              </label>
+            </div>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,application/json"
+              onChange={chargerFichier}
+              style={{ display: "none" }}
+            />
+            <div className="load-backlog">
+              <button type="button" onClick={() => fileInputRef.current?.click()}>
+                Charger un backlog
+              </button>
+            </div>
+            {loadError && <p role="alert">{loadError}</p>}
           </div>
-          {loadError && <p role="alert">{loadError}</p>}
-        </section>
       )}
 
       {players.length === 0 && <Session onValidate={validerSession} />}
 
-      {players.length > 0 && (
+      {configurationRequired && players.length > 0 && (
+        <section className="panel">
+          <h2>Configuration de la session</h2>
+
+          <div className="return-home">
+            <p>Participants : {players.join(", ")}</p>
+          </div>
+
+          <label htmlFor="session-rule">Règle d'estimation :</label>
+
+          <select
+            id="session-rule"
+            value={rule}
+            onChange={(event) =>
+              setRule(event.target.value as RuleType)
+            }
+          >
+            <option value="strict">Strict</option>
+            <option value="median">Médiane</option>
+          </select>
+
+          <div className="action-row">
+            <button onClick={() => setConfigurationRequired(false)}>
+              Commencer la session
+            </button>
+          </div>
+
+          {retourAccueil}
+        </section>
+      )}
+
+      {players.length > 0 && !configurationRequired && (
         <>
           {coffeePause ? (
             <section className="panel">
@@ -212,6 +173,7 @@ function App() {
               <div className="action-row">
                 <button onClick={reprendreVote}>Reprendre</button>
               </div>
+              {sauvegarderBacklog}
               {retourAccueil}
             </section>
           ) : (() => {
