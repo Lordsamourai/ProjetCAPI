@@ -1,0 +1,41 @@
+{
+  "participants": [
+    "Virgile",
+    "Jenna",
+    "Valentin"
+  ],
+  "fonctionnalites": [
+    {
+      "id": "F1",
+      "titre": "Rechercher un livre par titre"
+    },
+    {
+      "id": "F2",
+      "titre": "Emprunter un livre disponible"
+    },
+    {
+      "id": "F3",
+      "titre": "Recevoir un rappel avant la date de retour"
+    }
+  ],
+  "estimations": [
+    {
+      "id": "F1",
+      "titre": "Rechercher un livre par titre",
+      "estimation": 2,
+      "regleAppliquee": "strict"
+    },
+    {
+      "id": "F2",
+      "titre": "Emprunter un livre disponible",
+      "estimation": 8,
+      "regleAppliquee": "median"
+    },
+    {
+      "id": "F3",
+      "titre": "Recevoir un rappel avant la date de retour",
+      "estimation": 2,
+      "regleAppliquee": "strict"
+    }
+  ]
+}

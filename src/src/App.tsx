@@ -1,170 +1,133 @@
-import { useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import type { RuleType } from "./components/RuleType";
+import type { Fonctionnalite } from "./core/BacklogUtils";
 
 import Session from "./core/Session";
 import Vote from "./core/Vote";
 import Loader from "./core/Loader";
 import Backlog from "./core/Backlog";
-
-import backlog from "../../exemples/backlog.json";
-import { RuleType } from "./components/RuleType";
+import backlogInitial from "../../exemples/backlog.json";
+import { saveBacklog, loadBacklog} from "./core/BacklogUtils";
 
 function App() {
   const [players, setPlayers] = useState<string[]>([]);
   const [rule, setRule] = useState<RuleType>("strict");
+  const [reglesEstimations, setReglesEstimations] = useState<RuleType[]>([]);
+
+  const [fonctionnalites, setFonctionnalites] = useState<Fonctionnalite[]>(backlogInitial.fonctionnalites);
+
   const [index, setIndex] = useState(0);
   const [estimations, setEstimations] = useState<number[]>([]);
+
   const [showTransition, setShowTransition] = useState(false);
   const [coffeePause, setCoffeePause] = useState(false);
   const [voteReset, setVoteReset] = useState(0);
-  const [fonctionnalites, setFonctionnalites] = useState(backlog.fonctionnalites);
-  const [loadError, setLoadError] = useState("");
-  const [backlogLoaded, setBacklogLoaded] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [partieChargee, setPartieChargee] = useState(false);
 
   const termine = index >= fonctionnalites.length;
   const courante = fonctionnalites[index];
 
+  useEffect(() => {
+    if (termine && players.length > 0) {
+      saveBacklog(
+        fonctionnalites,
+        estimations,
+        reglesEstimations,
+        players
+      );
+    }
+  }, [termine]);
+
+  const save = () => {
+    saveBacklog(
+      fonctionnalites,
+      estimations,
+      reglesEstimations,
+      players
+    );
+  };
+
   const validerFonctionnalite = (difficulte: number) => {
-    setEstimations((prev) => [...prev, difficulte]);
+    const nouvellesEstimations = [...estimations, difficulte];
+    const nouvellesRegles = [...reglesEstimations, rule];
+
+    setEstimations(nouvellesEstimations);
+    setReglesEstimations(nouvellesRegles);
     setShowTransition(true);
   };
 
   const prochaineFonctionnalite = () => {
-    if (index + 1 >= fonctionnalites.length) {
-      setIndex(fonctionnalites.length);
-      setShowTransition(false);
-      return;
-    }
-
-    setIndex((prev) => prev + 1);
+    setIndex(prev => prev + 1);
     setShowTransition(false);
   };
 
-  const validerSession = (sessionPlayers: string[], sessionRule: RuleType) => {
-    setPlayers(sessionPlayers);
-    setRule(sessionRule);
+  const validerSession = (
+    nouveauxPlayers: string[],
+    nouvelleRegle: RuleType
+  ) => {
+    setPlayers(nouveauxPlayers);
+    setRule(nouvelleRegle);
   };
 
-  const sauvegarderEstimation = () => {
-    const resultat = {
-      session: {
-        date: new Date().toISOString(),
-        participants: players,
-      },
-      backlog: {
+  const gererPauseCafe = (pause: boolean) => {
+    if (pause) {
+      saveBacklog(
         fonctionnalites,
-      },
-      resumeIndex: showTransition ? Math.min(index + 1, fonctionnalites.length) : index,
-      estimations,
-      rule,
-      fonctionnalites: fonctionnalites
-        .slice(0, estimations.length)
-        .map((fonctionnalite, featureIndex) => ({
-          id: fonctionnalite.id,
-          titre: fonctionnalite.titre,
-          estimation: estimations[featureIndex],
-          regleAppliquee: rule,
-        })),
-    };
+        estimations,
+        reglesEstimations,
+        players,
+      );
+    }
 
-    const blob = new Blob([JSON.stringify(resultat, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const lien = document.createElement("a");
-    lien.href = url;
-    lien.download = `estimation-${Date.now()}.json`;
-    lien.click();
-    window.setTimeout(() => {
-      URL.revokeObjectURL(url);
-      window.location.reload();
-    }, 250);
+    setCoffeePause(pause);
   };
 
-  const chargerBacklog = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  const reprendrePartie = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const fichier = event.target.files?.[0];
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const data = JSON.parse(String(reader.result));
-        const savedFeatures = data.backlog?.fonctionnalites;
-        const sourceFeatures = data.fonctionnalites;
-        const hasSavedFormat =
-          Array.isArray(savedFeatures) ||
-          (Array.isArray(sourceFeatures) &&
-            sourceFeatures.some((feature: { estimation?: unknown }) => feature.estimation !== undefined));
+    if (!fichier) return;
 
-        let loadedFeatures: typeof fonctionnalites;
+    try {
+      const sauvegarde = await loadBacklog(fichier);
 
-        if (Array.isArray(savedFeatures)) {
-          loadedFeatures = savedFeatures;
-        } else if (hasSavedFormat) {
-          const defaultMatches = backlog.fonctionnalites.some((feature) =>
-            sourceFeatures.some((saved: { id?: string }) => saved.id === feature.id)
-          );
-          loadedFeatures = defaultMatches ? backlog.fonctionnalites : sourceFeatures;
-        } else if (Array.isArray(sourceFeatures)) {
-          loadedFeatures = sourceFeatures;
-        } else {
-          throw new Error("Format de backlog invalide.");
-        }
+      setFonctionnalites(sauvegarde.fonctionnalites);
 
-        setFonctionnalites(loadedFeatures);
+      setEstimations(
+        sauvegarde.estimations.map(e => e.estimation)
+      );
 
-        if (hasSavedFormat) {
-          const savedEstimates = Array.isArray(data.estimations)
-            ? data.estimations
-            : sourceFeatures.map((feature: { estimation: number }) => feature.estimation);
-          setEstimations(savedEstimates);
+      setReglesEstimations(
+        sauvegarde.estimations.map(e => e.regleAppliquee)
+      );
 
-          const resumeIndex = Number.isInteger(data.resumeIndex)
-            ? data.resumeIndex
-            : loadedFeatures.findIndex((feature: { id: string }) =>
-                !sourceFeatures.some((saved: { id?: string }) => saved.id === feature.id)
-              );
-          setIndex(
-            resumeIndex >= 0
-              ? Math.min(resumeIndex, loadedFeatures.length)
-              : loadedFeatures.length
-          );
+      setPlayers(sauvegarde.participants);
 
-          const savedPlayers = data.session?.participants;
-          if (Array.isArray(savedPlayers) && savedPlayers.length > 0) {
-            setPlayers(savedPlayers);
-          } else {
-            setPlayers([]);
-          }
-          if (data.rule === "strict" || data.rule === "median") {
-            setRule(data.rule);
-          } else {
-            const savedRule = sourceFeatures.find(
-              (feature: { regleAppliquee?: RuleType }) => feature.regleAppliquee
-            )?.regleAppliquee;
-            if (savedRule === "strict" || savedRule === "median") setRule(savedRule);
-          }
-        } else {
-          setEstimations([]);
-          setIndex(0);
-          setPlayers([]);
-        }
+      // Reprendre à la première fonctionnalité non estimée
+      setIndex(sauvegarde.estimations.length);
 
-        setShowTransition(false);
-        setCoffeePause(false);
-        setLoadError("");
-        setBacklogLoaded(true);
-      } catch (error) {
-        setLoadError(error instanceof Error ? error.message : "Impossible de charger ce fichier.");
-      }
-    };
-    reader.readAsText(file);
+      setPartieChargee(true);
+      setShowTransition(false);
+      setCoffeePause(false);
+
+      setVoteReset(current => current + 1);
+
+      alert("Backlog chargé avec succès !");
+    } catch (error) {
+      alert(
+        error instanceof Error
+          ? error.message
+          : "Impossible de charger le backlog."
+      );
+    }
+
     event.target.value = "";
   };
 
   const reprendreVote = () => {
     setCoffeePause(false);
-    setVoteReset((current) => current + 1);
+    setVoteReset(current => current + 1);
   };
 
   const retourAccueil = (
@@ -182,91 +145,113 @@ function App() {
   );
 
   return (
-    <main className="app-shell">
-      {!backlogLoaded && players.length === 0 && (
-        <section className="panel">
+    <div style={{
+      padding: "20px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center"
+    }}>
+      {players.length === 0 && (
+        <div>
+          <h2>Reprendre une partie</h2>
+
           <input
-            ref={fileInputRef}
             type="file"
             accept=".json,application/json"
-            onChange={chargerBacklog}
-            style={{ display: "none" }}
+            onChange={reprendrePartie}
           />
-          <div className="action-row">
-            <button type="button" onClick={() => fileInputRef.current?.click()}>
-              Charger un backlog
-            </button>
-          </div>
-          {loadError && <p role="alert">{loadError}</p>}
-        </section>
+        </div>
       )}
 
-      {players.length === 0 && <Session onValidate={validerSession} />}
+      {!partieChargee && (
+        <Session onValidate={validerSession} />
+      )}
 
       {players.length > 0 && (
         <>
           {coffeePause ? (
             <section className="panel">
               <h2>Mise en pause de la partie</h2>
-              <p>Tous les votes sont des cartes café.</p>
-              <div className="action-row">
-                <button onClick={reprendreVote}>Reprendre</button>
+
+              <button onClick={save}>
+                Save Backlog
+              </button>
+
+              <button onClick={reprendreVote}>
+                Reprendre
+              </button>
+            </>
+          ) : termine && !showTransition ? (
+            <>
+              <h2>Estimation completed</h2>
+
+              <Backlog
+                fonctionnalites={fonctionnalites}
+                estimations={estimations}
+              />
+
+              <button onClick={save}>
+                Save Backlog
+              </button>
+
+              <button onClick={() => window.location.reload()}>
+                Return Home
+              </button>
+            </>
+          ) : showTransition ? (
+            <>
+              <h2>Feature estimated</h2>
+
+              <p>{fonctionnalites[index].titre}</p>
+
+              {index + 1 < fonctionnalites.length && (
+                <>
+                  <h2>Next feature</h2>
+                  <p>{fonctionnalites[index + 1].titre}</p>
+                </>
+              )}
+
+              <div style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px"
+              }}>
+                <button onClick={save}>
+                  Save Backlog
+                </button>
+
+                <select
+                  value={rule}
+                  onChange={e => setRule(e.target.value as RuleType)}
+                >
+                  <option value="strict">Strict</option>
+                  <option value="median">Median</option>
+                </select>
+
+                <button onClick={prochaineFonctionnalite}>
+                  Next feature
+                </button>
               </div>
-              {retourAccueil}
-            </section>
-          ) : (() => {
-            if (termine && showTransition == false) {
-              return (
-                <section className="panel">
-                  <h2>Estimation terminée</h2>
-                  <Backlog fonctionnalites={fonctionnalites} estimations={estimations} />
-                  <h2>N’oubliez pas de sauvegarder votre backlog.</h2>
-                  {sauvegarderBacklog}
-                  {retourAccueil}
-                </section>
-              );
-            }
-            if (showTransition) {
-              return (
-                <section className="panel">
-                  <h2>Tâche estimée</h2>
-                  <p>{fonctionnalites[index]?.titre}</p>
-
-                  {index + 1 < fonctionnalites.length && (
-                    <>
-                      <h2>Prochaine tâche : {fonctionnalites[index + 1].titre}</h2>
-                    </>
-                  )}
-
-                  <div className="action-row">
-                    <select
-                      value={rule}
-                      onChange={(event) => setRule(event.target.value as RuleType)}
-                    >
-                      <option value="strict">Strict</option>
-                      <option value="median">Médiane</option>
-                    </select>
-                    <button onClick={prochaineFonctionnalite}>Tâche suivante</button>
-                  </div>
-                  {sauvegarderBacklog}
-                  {retourAccueil}
-                </section>
-              );
-            }
-            return (
-              <>
-                {courante && <Loader id={courante.id} titre={courante.titre} />}
-                <Vote
-                  key={players.join(",") + rule + index + voteReset}
-                  players={players}
-                  rule={rule}
-                  onValidated={validerFonctionnalite}
-                  onCoffeePause={setCoffeePause}
+            </>
+          ) : (
+            /* Vote en cours */
+            <>
+              {courante && (
+                <Loader
+                  id={courante.id}
+                  titre={courante.titre}
                 />
-                {retourAccueil}
-              </>
-            );
-          })()}
+              )}
+
+              <Vote
+                key={players.join(",") + rule + index + voteReset}
+                players={players}
+                rule={rule}
+                onValidated={validerFonctionnalite}
+                onCoffeePause={gererPauseCafe}
+              />
+            </>
+          )}
         </>
       )}
     </main>

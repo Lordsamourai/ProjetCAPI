@@ -43,10 +43,9 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
   }
 
   return (
-    <div className="session-panel">
-      <h2>Nouvelle partie</h2>
-
-      <>
+    <div style={{justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column", gap: "8px"}}>
+      {!validated && (
+        <>
           {players.length === 0 && (
             <>
               <div className="session-form">
