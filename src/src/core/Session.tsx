@@ -30,7 +30,7 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
     const uniquePlayers = new Set(normalizedPlayers.map((player) => player.toLocaleLowerCase()));
 
     if (uniquePlayers.size !== normalizedPlayers.length) {
-      setError("Veuillez utiliser des pseudos différents.");
+      setError("pseudo different svp");
       return;
     }
 
@@ -38,48 +38,45 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
     setValidated(true);
   };
 
-  if (validated) {
-    return null;
-  }
-
   return (
     <div style={{justifyContent: "center", alignItems: "center", display: "flex", flexDirection: "column", gap: "8px"}}>
       {!validated && (
         <>
           {players.length === 0 && (
             <>
-              <div className="session-form">
+              <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                 <label htmlFor="playerNumber">
-                  Nombre de joueurs :
+                  Number of players :
                 </label>
 
                 <input type="number" id="playerNumber" />
 
                 <label>
-                  Règle de validation :
+                  Validation rule :
                 </label>
 
                 <select value={rule} onChange={(e) => onRuleChange(e.target.value as RuleType)}>
                   <option value="strict">Strict</option>
-                  <option value="median">Médiane</option>
+                  <option value="median">Median</option>
                 </select>
               </div>
 
-              <div className="session-actions">
+              <div style={{ marginTop: "10px" }}>
                 <button onClick={handleClick}>
-                  Confirmer
+                  Confirm
                 </button>
               </div>
             </>
           )}
 
           {players.map((player, index) => (
-            <div className="player-field" key={index}>
-              <label>Joueur {index + 1}</label>
+            <div key={index}>
+              <label>Player {index + 1}</label>
+              <br />
 
               <input
                 type="text"
-                placeholder="Saisir un pseudo"
+                placeholder="Enter a username"
                 value={player}
                 onChange={(e) => handleChange(index, e.target.value)}
               />
@@ -87,14 +84,15 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
           ))}
 
           {players.length > 0 && (
-            <div className="session-actions">
+            <>
               {error && <p role="alert">{error}</p>}
               <button onClick={handleValidate}>
-                Confirmer les joueurs
+                Confirm players
               </button>
-            </div>
+            </>
           )}
-      </>
+        </>
+      )}
 
     </div>
   );

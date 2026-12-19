@@ -34,29 +34,29 @@ function VoteUI({
 }: VoteUIProps) {
   if (current < players.length) {
     return (
-      <section className="vote-panel">
-        <h2>Tour {turn} : au tour de {players[current]}</h2>
-        <p>Règle appliquée : {regleAppliquee}</p>
+      <>
+        <h2>Round {turn} : It's {players[current]}'s turn</h2>
+        <p>Rule applied : {regleAppliquee}</p>
 
-        <div className="cards" aria-label="Cartes de vote">
+        <div style={{ display: "flex", flexDirection: "row", gap: "8px" }}>
           {CARTES.map((c) => (
             <button key={c} onClick={() => onVote(c)}>
               {c}
             </button>
           ))}
         </div>
-      </section>
+      </>
     );
   }
 
   return (
-    <section className="vote-panel">
-      <h2>Tour {turn} : tous les joueurs ont voté</h2>
-      <p>Règle appliquée : {regleAppliquee}</p>
+    <>
+      <h2>Round {turn} : All players have voted</h2>
+      <p>Rule applied : {regleAppliquee}</p>
 
       {!revealed && (
         <button onClick={onReveal}>
-          Révéler les votes
+          Reveal votes
         </button>
       )}
 
@@ -69,29 +69,29 @@ function VoteUI({
           </ul>
 
           {tousCafe && (
-            <p>Pause café : tous les joueurs ont joué la carte café.</p>
+            <p>Coffee break : everyone played the coffee card.</p>
           )}
 
           {result && result.statut >= 0 && (
             <>
-              <p>Tâche validée : difficulté {result.statut}</p>
+              <p>Feature validated : difficulty {result.statut}</p>
               <button onClick={() => onValidated(result.statut)}>
-                Tâche suivante
+                Next feature
               </button>
             </>
           )}
 
           {result && result.statut === -1 && (
             <>
-              <p>Le tour doit être rejoué. {raison}</p>
+              <p>The round must be replayed. {raison}</p>
               <button onClick={onRedo}>
-                Revoter
+                Revote
               </button>
             </>
           )}
         </>
       )}
-    </section>
+    </>
   );
 }
 
