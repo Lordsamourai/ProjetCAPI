@@ -95,7 +95,7 @@ function Session({ onValidate }: { onValidate: (players: string[], rule: RuleTyp
             </div>
           )}
       </>
-
+      )}
     </div>
   );
 }
