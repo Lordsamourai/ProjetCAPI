@@ -167,6 +167,20 @@ function App() {
     setVoteReset((current) => current + 1);
   };
 
+  const retourAccueil = (
+    <div className="return-home">
+      <p>Si vous cliquez sur ce bouton, votre avancement ne sera pas sauvegardé.</p>
+      <button onClick={() => window.location.reload()}>Retourner au menu</button>
+    </div>
+  );
+
+  const sauvegarderBacklog = (
+    <div className="save-backlog">
+      <p>Si vous sauvegardez le backlog, vous reviendrez à la page principale.</p>
+      <button onClick={sauvegarderEstimation}>Sauvegarder le backlog</button>
+    </div>
+  );
+
   return (
     <main className="app-shell">
       {!backlogLoaded && players.length === 0 && (
@@ -192,7 +206,7 @@ function App() {
       {players.length > 0 && (
         <>
           {coffeePause ? (
-            <>
+            <section className="panel">
               <h2>Mise en pause de la partie</h2>
               <p>Tous les votes sont des cartes café.</p>
               <div className="action-row">
@@ -255,7 +269,7 @@ function App() {
           })()}
         </>
       )}
-    </div>
+    </main>
   );
 }
 

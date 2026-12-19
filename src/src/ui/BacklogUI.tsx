@@ -13,17 +13,19 @@ function BacklogUI({
   estimations,
 }: BacklogUIProps) {
   return (
-    <>
+    <section>
       <h2>Backlog terminé</h2>
 
-      <ul>
+      <ul className="backlog-list">
         {fonctionnalites.map((f, i) => (
           <li key={f.id}>
-            {f.id} : {f.titre} : difficulté {estimations[i]}
+            <strong>{f.id}</strong>
+            <span>{f.titre}</span>
+            <span className="difficulty">{estimations[i] ?? "—"}</span>
           </li>
         ))}
       </ul>
-    </>
+    </section>
   );
 }
 
