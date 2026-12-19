@@ -15,7 +15,7 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <no
 
 ### 2026-11-06 : Charger le backlog (US-01)
 
-- **Demande (résumé fidèle)** : Génération d’un fichier qui permet à l’utilisateur de sélectionner le nombre de joueurs dans la partie de poker.
+- **Demande (résumé fidèle)** : Génération d’un fichier en  qui permet à l’utilisateur de sélectionner le nombre de joueur dans la partie de poker 
 - **Résultat** : modifié
 - **Ce que nous avons vérifié** : Essai manuel (par nous et d’autres personnes) de la fonctionnalité de choix du nombre de joueurs.
 - **Ce que nous avons changé ou rejeté, et pourquoi** : Le contenu du fichier n’était pas en lien avec le contexte du projet, il a donc fallu modifier le code de certaines parties.
@@ -24,7 +24,7 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <no
 
 - **Demande (résumé fidèle)** : Génération de scripts et modifications React qui permettent aux joueurs de voter chacun leur tour secrètement 
 - **Résultat** : accepté tel quel
-- **Ce que nous avons vérifié** : Essais manuels avec 2, 3 puis 4 joueurs : chaque joueur peut voter secrètement (le vote n'est pas affiché) avant de passer au joueur suivant.
+- **Ce que nous avons vérifié** : Essais manuels avec 2,3 puis 4 joueurs : chaque joueur peut voter secretement (le vote n'est pas affiché) avant de passer au joueur suivant
 - **Ce que nous avons changé ou rejeté, et pourquoi** :  rien modifié
 
 ### 2026-11-15 : Réveler les votes des joueurs (US-05)
@@ -49,23 +49,13 @@ Fichier d'instructions pour agent versionné (`CLAUDE.md`, `AGENTS.md`...) : <no
     * rejet de la fonction mediane car elle ne correspondait pas aux attentes de la regle (il fallait qu'enn cas de nombre de vote pair, la moyenne soit arrondi a la carte vote la plus proche, et non à l'entier superieur) 
     *  nous avons changé l'architecture du fichier géneré pour le separer en 2 : rules.ts et rulesFunctions pour la propreté 
 
+
 ### 2026-12-17 : Vérifications et affichages
 
 - **Demande (résumé fidèle)** : Ajouter une verification de différence de pseudo, et creer un bouton de reprise de partie en plus d'un message de pause au cas où tout le monde vote la carte café
 - **Ce que nous avons vérifié** : Essais manuels 
 - **Ce que nous avons changé ou rejeté, et pourquoi** :  Rien de modifié car les modifications correspondent aux demandes
 
-### 2026-12-17 : Réalisation d'une partie de l'affichage
-
-- **Demande (résumé fidèle)** : Fait moi en css et avec du html plusieurs boutons a ligné sur une seule ligne
-- **Ce que nous avons vérifié** : Essais manuels 
-- **Ce que nous avons changé ou rejeté, et pourquoi** :  Modifications apportées pour que cela marche avec l'application
-
-### 2026-12-18 : Fonctionnement d'un fichier JSON en lecture
-
-- **Demande (résumé fidèle)** : Donne moi un exemple de comment on fait pour écrire et lire les données d'un fichier JSON en react
-- **Ce que nous avons vérifié** : Essais manuels 
-- **Ce que nous avons changé ou rejeté, et pourquoi** :  Modifications apportées pour tout simplement faire correspondre a l'application
 
 ### AAAA-MM-JJ : ...
 
