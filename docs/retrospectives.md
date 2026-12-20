@@ -10,7 +10,7 @@
 | US-02 | Fini | 2 | 3 |
 | US-03 | Fini | 2 | 2 |
 | US-04 | Fini | 2 | 2 |
-| US-05 | Non Fini| 5 | null |
+| US-05 | Fini | 5 | 6 |
 | US-06 | Fini | 2 | 2 |
 
 ### Start / Stop / Continue
