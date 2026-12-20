@@ -1,10 +1,14 @@
 # ProjetCAPI
 
-Le projet CAPI est une petite application permettant d'organiser des parties de Planning Poker en local. Ce petit projet a été réalisé par deux développeurs informatiques. Il utilise les technologies Vite, React et TypeScript.
+Le projet CAPI est une petite application permettant d'organiser des parties de Planning Poker en local. Ce projet a été réalisé par deux développeurs informatiques : DJAOUEL Jenna-Louisa et MARION Virgile. Il a été développé avec les technologies Vite, React et TypeScript.
 
 ![CI](https://github.com/Lordsamourai/ProjetCAPI/actions/workflows/ci.yml/badge.svg)
 
 ## Installation et lancement
+
+Prérequis :
+
+Le projet utilise **Node.js en version 24**. Il est préférable d’avoir une version similaire ou relativement récente afin d’éviter d’éventuelles erreurs.
 
 Cloner le projet :
 
